@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these tables, please cite them as below."
+type: dataset
+title: "Perfume notes as each brand publishes them"
+abstract: "The notes of 1,117 perfumes by 123 brands, read on each brand's own site between 5 October and 31 December 2026, with the page and the day, plus 618 shop listings compared with them."
+authors:
+  - name: "Tramado"
+    website: "https://tramado.app"
+    email: "hola@tramado.app"
+version: "2026-12-31"
+license: CC-BY-4.0
+url: "https://tramado.app"
+repository-code: "https://github.com/carbaj03/perfume-notes"
+keywords:
+  - perfume
+  - fragrance
+  - fragrance notes
+  - open data
