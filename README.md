@@ -1,21 +1,52 @@
-# Perfume notes: what the brand publishes and what 32 shops list
+# Perfume notes as each brand publishes them
 
-618 shop listings compared with the notes each brand publishes, for 239 perfumes by 53 brands. In 159 of them, one in four,
-at least one of the brand's notes is missing. Read in December 2026 by [Tramado](https://tramado.app).
+1,117 perfumes by 123 brands, with the notes each brand gives on its own site, the page they come from and the day we
+read it. Read between 5 October and 31 December 2026 by [Tramado](https://tramado.app), a perfume finder. No row comes
+from a shop, a perfume community or another dataset.
 
-- The study, with its method, its mistakes and what it can't say: <https://tramado.app/estudios/notas-tiendas?lang=en>
-- The table: [tramado-notas-tiendas-2026-12.csv](tramado-notas-tiendas-2026-12.csv), one row per listing, UTF-8
-
-| Note the brand publishes | Listings that don't name it |
+| Note | Perfumes whose brand names it |
 |---|---|
-| Patchouli | 40 of 208 (19%) |
-| Tonka bean | 16 of 110 (15%) |
-| Lavender | 13 of 86 (15%) |
-| Vetiver | 14 of 101 (14%) |
-| Vanilla | 14 of 219 (6%) |
-| Musk | 12 of 255 (5%) |
+| Vanilla | 463 (41%) |
+| Amber | 462 (41%) |
+| Musk | 460 (41%) |
+| Bergamot | 356 (32%) |
+| Jasmine | 338 (30%) |
+| Patchouli | 266 (24%) |
+| Oud | 109 (10%) |
 
-## Columns
+## The tables
+
+| File | One row per | Rows |
+|---|---|---|
+| [perfumes.csv](perfumes.csv) | perfume, with its notes and the brand's page | 1,117 |
+| [notes.csv](notes.csv) | note of a perfume, in the brand's words, in English and in Spanish | 8,971 |
+| [tramado-notas-tiendas-2026-12.csv](tramado-notas-tiendas-2026-12.csv) | shop listing, compared with what the brand publishes | 618 |
+
+UTF-8 with a byte order mark, so Excel shows the accents. `perfume_id` joins the first two.
+
+### perfumes.csv
+
+| Column | What it holds |
+|---|---|
+| `brand`, `perfume`, `concentration` | As the brand names them. Concentration is empty when the brand's page doesn't say it |
+| `top_notes`, `heart_notes`, `base_notes` | The notes in the brand's words, separated by `; ` |
+| `other_notes` | Notes the brand publishes without saying which level they belong to |
+| `brand_page`, `read_on` | The page the notes come from, and the day we read it |
+| `still_there_on_2026_12_31` | What we found when we opened that page again: `every note`, `most notes`, `few or none`, `did not open` or `not opened` |
+| `tramado_page` | The perfume on Tramado |
+
+### notes.csv
+
+| Column | What it holds |
+|---|---|
+| `level` | `top`, `heart`, `base` or `not said` |
+| `note_as_published` | The note in the brand's words and language |
+| `note_in_english`, `note_in_spanish` | The common names we file it under, so that `Vanille` and `Bourbon Vanilla` count as one. Empty in 700 rows, where we have none |
+
+### tramado-notas-tiendas-2026-12.csv
+
+The table of our study of 32 shops, all in Spanish: <https://tramado.app/estudios/notas-tiendas?lang=en>. In 159 of its 618
+listings, at least one of the brand's notes is missing.
 
 | Column | What it holds |
 |---|---|
@@ -30,16 +61,28 @@ at least one of the brand's notes is missing. Read in December 2026 by [Tramado]
 
 ## Before you use it
 
-- The 32 shops, all in Spanish, weren't picked at random. With a similar set, the share would land between 20% and 32%.
-- A missing note doesn't make the shop wrong. The brand may have changed its list, and many publish only the main notes.
+- It isn't a sample of the market. Lattafa alone has 202 of the 1,117 perfumes and Afnan 74, so the shares above describe
+  this table and nothing else.
+- Brands publish the notes they choose, often only the main ones. A note that isn't there may still be in the perfume.
 - A list of notes describes a smell. It isn't the ingredients list, and it's no use for an allergy.
-- You can use it and publish it. All we ask for is a link to the study.
+- We opened the pages again on 31 December. 832 still showed every note, 14 most of them and 36 few or none. We don't know
+  whether those 36 changed or draw the list in a way our program can't see. Another 146 didn't open, and 89 we left alone
+  because their sites turn programs away.
+- The 32 shops weren't picked at random, and a missing note doesn't make a shop wrong. The brand may have changed its list.
 
-Tramado earns commission from some shops. None of these 32 pays us. Corrections: hola@tramado.app.
+## Licence and how to cite
+
+[CC BY 4.0](LICENSE). Use it, change it and publish it, also for money, as long as you say where it comes from. The licence
+covers these tables. The names of brands and perfumes belong to their owners, and none of them took part in this.
+
+> Tramado (2026). *Perfume notes as each brand publishes them* (version 2026-12-31) [Data set].
+> https://github.com/carbaj03/perfume-notes
+
+Tramado earns commission from some shops. None of the 32 shops in the study pays us. Corrections: hola@tramado.app.
 
 ## En español
 
-618 fichas de 32 tiendas en español, comparadas con las notas que publica cada marca. En 159, una de cada cuatro, falta al
-menos una. El pachulí no aparece en 40 de 208 y la vainilla, en 14 de 219. Cada tienda lleva un código, y que falte una nota
-no quiere decir que la tienda se equivoque. Puedes usar la tabla y publicarla. Solo pedimos un enlace al estudio:
-<https://tramado.app/estudios/notas-tiendas?lang=es>
+1.117 perfumes de 123 marcas, con las notas que cada marca publica en su web, la página de donde salen y el día en que la
+leímos. Cada nota va con las palabras de la marca y con su nombre en inglés y en español. No es una muestra del mercado,
+porque 202 son de Lattafa. La tercera tabla compara 618 fichas de 32 tiendas con lo que publica la marca. Puedes usarlas y
+publicarlas, también en un proyecto de pago, si dices de dónde salen.
